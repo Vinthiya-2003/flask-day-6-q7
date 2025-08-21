@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome {{ current_user.username }}!</h2>
+{% if last_bug %}
+<p><strong>Last submitted bug:</strong> {{ last_bug }}</p>
+{% endif %}
+<a href="{{ url_for('report') }}" class="btn btn-success">Report a Bug</a>
+<a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+<hr>
+<h3>Your Bugs</h3>
+<ul>
+  {% for bug in bugs %}
+    <li><b>{{ bug.title }}</b>: {{ bug.description }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
